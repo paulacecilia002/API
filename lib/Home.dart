@@ -8,9 +8,11 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
-  String url = "https://viacep.com.br/ws/01001000/json/";
-_recuperarCep(){
 
+_recuperarCep(){
+http.Response.respose;
+
+  String url = "https://viacep.com.br/ws/01001000/json/";
 }
 
   @override
