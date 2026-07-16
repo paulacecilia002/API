@@ -3,7 +3,7 @@ import 'Home.dart';
 
 
 void main() {
-  runApp(MaterialApp(
+  runApp(MaterialApp(debugShowCheckedModeBanner: false,
     home: Home() ,
   ));
 }
