@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -8,12 +11,33 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
+  final TextEditingController _controlerCep = TextEditingController();
 
-_recuperarCep(){
-http.Response.respose;
+  String _resultado = "Resultado";
 
-  String url = "https://viacep.com.br/ws/01001000/json/";
-}
+  void _recuperarCep() async {
+    String cepDigitado = _controlerCep.text;
+    String url = "https://viacep.com.br/ws/$cepDigitado/json/";
+
+    http.Response response = await http.get(Uri.parse(url));
+
+    Map<String, dynamic> retorno = jsonDecode(response.body);
+
+    String logradouro = retorno["logradouro"];
+    String complemento = retorno["complemento"];
+    String bairro = retorno["bairro"];
+    String localidade = retorno["localidade"];
+
+    setState(() {
+      _resultado = "$logradouro\n$complemento\n$bairro\n$localidade";
+    });
+  }
+
+  @override
+  void dispose() {
+    _controlerCep.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -25,12 +49,23 @@ http.Response.respose;
         padding: const EdgeInsets.all(40),
         child: Column(
           children: [
+            TextField(
+              controller: _controlerCep,
+              keyboardType: TextInputType.number,
+              decoration: const InputDecoration(
+                labelText: "Digite o CEP (Ex: 01001000)",
+              ),
+              style: const TextStyle(
+                fontSize: 20,
+              ),
+            ),
+            const SizedBox(height: 20),
             ElevatedButton(
-              onPressed: () {
-                print("Botão clicado!");
-              },
+              onPressed: _recuperarCep,
               child: const Text("Clique aqui"),
             ),
+            const SizedBox(height: 20),
+            Text(_resultado),
           ],
         ),
       ),
